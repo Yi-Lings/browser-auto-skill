@@ -15,10 +15,22 @@
 - **动态请求 ID 发现** — 不硬编码 ID，从 `playwright-cli requests` 输出通过正则提取
 - **Windows 兼容** — `.cmd` 包装器、Git Bash 自动检测、跨平台临时目录
 - **已知坑点文档化** — `fetch()` 认证缺失、CRLF 行尾、Python 沙箱、编码问题等
-- **自包含脚本** — 通过 heredoc 内嵌数据处理代码（Python/JS），无外部依赖
+- **自包含脚本** — 通过 heredoc 内嵌数据处理代码（Python/JS），无需分发额外脚本文件
 - **自检清单** — 编写任何自动化脚本前的 10 项检查点
 
 ---
+
+## 最小示例
+
+在安装 CLI 后，先用无需登录的示例页确认浏览器可以启动。
+
+```bash
+playwright-cli open https://example.com
+playwright-cli snapshot
+playwright-cli close
+```
+
+快照中应能找到 **Example Domain**。如果终端找不到命令，先检查 CLI 路径和版本。需要完整的应用例子可看 [DeepSeek 报表 Skill](https://github.com/Yi-Lings/check-ds-api-skill)。[工具与 Skill 导航](https://github.com/Yi-Lings/Yi-Lings)
 
 ## 使用方法
 
@@ -84,8 +96,8 @@ Claude Code 会自动加载 `SKILL.md` 作为可用技能。
 
 | 依赖 | 版本 | 说明 |
 |------|------|------|
-| [Node.js](https://nodejs.org/) | ≥ 18 | 运行 `npx playwright-cli` |
-| [Playwright CLI](https://www.npmjs.com/package/playwright-cli) | latest | `npx playwright-cli` |
+| [Node.js](https://nodejs.org/) | ≥ 18 | 运行 `playwright-cli` |
+| [Playwright CLI](https://www.npmjs.com/package/playwright-cli) | 需支持 requests 与 response-body | `playwright-cli --help` |
 | [Python](https://www.python.org/) | ≥ 3.8 | 可选，用于数据处理 |
 | [Git Bash](https://git-scm.com/) | ≥ 2.x | Windows 必需 |
 
